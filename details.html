@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scenario Details | Digital Privacy Permission Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <a href="#mainContent" class="visually-hidden-focusable p-2 bg-primary text-white">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="directory.html">Scenario Directory</a></li>
+            <li class="nav-item"><a class="nav-link" href="workbench.html?id=A001">Workbench</a></li>
+            <li class="nav-item"><a class="nav-link" href="reviews.html">My Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About & Help</a></li>
+          </ul>
+          <button id="themeBtn" type="button" class="btn btn-outline-light btn-sm">Theme: Light</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container my-4">
+    <div id="detailsArea">Loading scenario details...</div>
+  </main>
+
+  <footer class="container text-center text-muted small py-3 border-top">
+    ITT588 Front-End Technologies — Group 7
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    async function startDetails() {
+      let area = document.getElementById("detailsArea");
+      try {
+        let catalogue = await loadCatalogue();
+        let state = loadState(catalogue);
+        initTheme(state);
+
+        // Ambil ?id=... dari URL
+        let params = new URLSearchParams(window.location.search);
+        let id = params.get("id");
+
+        // Cari scenario yang sepadan
+        let scenario = null;
+        for (let i = 0; i < catalogue.scenarios.length; i++) {
+          if (catalogue.scenarios[i].id === id) {
+            scenario = catalogue.scenarios[i];
+          }
+        }
+
+        // Jika ID tiada atau tidak sah (Recovery route - F03)
+        if (!scenario) {
+          area.innerHTML = `
+            <div class="alert alert-danger border-2">
+              <h1 class="h4">⚠️ Scenario Not Found</h1>
+              <p>The scenario ID "<strong>${id || "none"}</strong>" does not exist in our catalogue.</p>
+              <a href="directory.html" class="btn btn-primary">← Back to Scenario Directory</a>
+            </div>
+          `;
+          return;
+        }
+
+        // Senarai 4 permission request & sebabnya
+        let reqHtml = "";
+        for (let i = 0; i < scenario.requests.length; i++) {
+          let r = scenario.requests[i];
+          reqHtml += `<li class="list-group-item"><strong>${r.permissionId.toUpperCase()}:</strong> ${r.purpose}</li>`;
+        }
+
+        // Senarai feature & permission wajibnya
+        let featHtml = "";
+        for (let i = 0; i < scenario.features.length; i++) {
+          let f = scenario.features[i];
+          let deps = f.requiredPermissionIds.length > 0
+            ? "Requires: <strong>" + f.requiredPermissionIds.join(", ").toUpperCase() + "</strong>"
+            : "<em>No permission required (always available)</em>";
+          featHtml += `<li class="list-group-item"><strong>${f.label}</strong> — ${deps}</li>`;
+        }
+
+        area.innerHTML = `
+          <div class="card p-4 shadow-sm">
+            <div class="mb-2"><span class="badge bg-primary">${scenario.category}</span></div>
+            <h1 class="h2">${scenario.id}: ${scenario.title}</h1>
+            <p class="lead">${scenario.task}</p>
+
+            <div class="alert alert-info py-2 small">
+              <strong>ℹ️ Simulation Only:</strong> Changing settings in this simulator does not affect any real app or browser permission.
+            </div>
+
+            <h2 class="h5 mt-3">Requested Permissions & Purposes</h2>
+            <ul class="list-group mb-4">${reqHtml}</ul>
+
+            <h2 class="h5">Feature Dependencies</h2>
+            <ul class="list-group mb-4">${featHtml}</ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="workbench.html?id=${scenario.id}" class="btn btn-primary btn-lg">Open Permission Workbench →</a>
+              <a href="directory.html" class="btn btn-outline-secondary btn-lg">← Back to Directory</a>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        area.innerHTML =
+          '<div class="alert alert-danger">⚠️ Unable to load scenario data. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button></div>';
+      }
+    }
+    startDetails();
+  </script>
+</body>
+</html>

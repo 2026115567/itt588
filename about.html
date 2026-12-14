@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Help | Digital Privacy Permission Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <a href="#mainContent" class="visually-hidden-focusable p-2 bg-primary text-white">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="directory.html">Scenario Directory</a></li>
+            <li class="nav-item"><a class="nav-link" href="workbench.html?id=A001">Workbench</a></li>
+            <li class="nav-item"><a class="nav-link" href="reviews.html">My Reviews</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About & Help</a></li>
+          </ul>
+          <button id="themeBtn" type="button" class="btn btn-outline-light btn-sm">Theme: Light</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container my-4">
+    <h1 class="h2 mb-4">About & Help</h1>
+
+    <!-- Ahli Kumpulan -->
+    <section class="card p-4 mb-4">
+      <h2 class="h4 mb-3">Team Members (ITT588 — Group 7)</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Student ID</th>
+              <th>Role & Contribution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dina</td>
+              <td>[Insert Student ID]</td>
+              <td>Home page, About & Help page, Reset Demo, accessibility checks</td>
+            </tr>
+            <tr>
+              <td>Bibo</td>
+              <td>[Insert Student ID]</td>
+              <td>JSON scenario catalogue (12 apps), Scenario Directory (search, filters, sorting)</td>
+            </tr>
+            <tr>
+              <td>Ariff</td>
+              <td>[Insert Student ID]</td>
+              <td>Scenario Details page, README, acceptance testing & documentation</td>
+            </tr>
+            <tr>
+              <td>Aisha</td>
+              <td>[Insert Student ID]</td>
+              <td>Permission Workbench, My Reviews, Print CSS & review state logic</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted mt-3 mb-0">
+        <strong>Tech Stack & Credits:</strong> HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3.3 (CDN). Educational simulation built for UiTM ITT588 Front-End Technologies.
+      </p>
+    </section>
+
+    <!-- Panduan & Peraturan Kiraan -->
+    <section class="card p-4 mb-4">
+      <h2 class="h4 mb-3">How This Simulator Works (Help)</h2>
+      <ul>
+        <li><strong>Scenario Recommendations:</strong> Authored classroom learning rules based on whether a permission is needed for the app's stated task. They are not findings about real apps.</li>
+        <li><strong>Required Permissions:</strong> Each app has features that depend on specific permissions (plus at least one feature needing none). Denying a required permission marks that feature <em>Unavailable</em>.</li>
+        <li><strong>Exposure Indicator (0 to 10):</strong> Adds weights only for permissions set to <em>Allow</em>: Location (3), Camera (3), Microphone (3), Notifications (1). Deny adds 0. Lower exposure may disable features and does not measure real security.</li>
+        <li><strong>Draft vs Saved Review:</strong> Selecting Allow/Deny updates your working draft automatically. You must click <em>Check Choices</em> with all 4 permissions set before saving. Editing a checked draft disables Save until checked again, without altering your previously saved review.</li>
+        <li><strong>Replacing & Deleting Reviews:</strong> Replacing an existing saved review or deleting one always asks for confirmation. Deleting a saved review keeps your working draft intact.</li>
+        <li><strong>Simulation Limits:</strong> All data is stored locally in this browser's <code>localStorage</code> only. No accounts, no backend, and no real device permissions are requested.</li>
+      </ul>
+    </section>
+
+    <!-- Reset Demo -->
+    <section class="card p-4 border-danger">
+      <h2 class="h5 text-danger">Reset Demo</h2>
+      <p class="small">This clears only this application's saved reviews, drafts, and theme preference, restoring all scenarios to Unset and Light theme.</p>
+      <div>
+        <button type="button" class="btn btn-danger" onclick="handleReset()">Reset Demo Data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container text-center text-muted small py-3 border-top">
+    ITT588 Front-End Technologies — Group 7
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    function handleReset() {
+      let ok = confirm("Reset Demo? This will delete all drafts and saved reviews for this app and restore Light theme.");
+      if (!ok) return;
+      resetDemo();
+      alert("Demo has been reset to baseline.");
+      window.location.href = "index.html";
+    }
+
+    async function startAbout() {
+      try {
+        let catalogue = await loadCatalogue();
+        let state = loadState(catalogue);
+        initTheme(state);
+      } catch (err) {
+        // Fallback jika JSON gagal dimuat
+      }
+    }
+    startAbout();
+  </script>
+</body>
+</html>

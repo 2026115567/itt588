@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "1.0",
+  "permissions": [
+    { "id": "location", "label": "Location", "weight": 3 },
+    { "id": "camera", "label": "Camera", "weight": 3 },
+    { "id": "microphone", "label": "Microphone", "weight": 3 },
+    { "id": "notifications", "label": "Notifications", "weight": 1 }
+  ],
+  "scenarios": [
+    {
+      "id": "A001",
+      "title": "CampusQR Check-In",
+      "task": "Scan a classroom QR code to record your lecture attendance.",
+      "category": "Campus Services",
+      "imagePath": "assets/campus.svg",
+      "features": [
+        { "id": "f1", "label": "Scan QR", "requiredPermissionIds": ["camera"] },
+        { "id": "f2", "label": "View Instructions", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A001",
+          "permissionId": "location",
+          "purpose": "Log your GPS coordinates during class check-in.",
+          "recommendedChoice": "Deny",
+          "rationale": "Scanning the classroom QR code already confirms attendance, so GPS tracking is unnecessary."
+        },
+        {
+          "scenarioId": "A001",
+          "permissionId": "camera",
+          "purpose": "Scan the attendance QR code displayed by the lecturer.",
+          "recommendedChoice": "Allow",
+          "rationale": "Camera access is directly required for the Scan QR feature to work."
+        },
+        {
+          "scenarioId": "A001",
+          "permissionId": "microphone",
+          "purpose": "Record classroom ambient audio for quality checks.",
+          "recommendedChoice": "Deny",
+          "rationale": "Audio recording is unrelated to QR attendance and poses unnecessary privacy exposure."
+        },
+        {
+          "scenarioId": "A001",
+          "permissionId": "notifications",
+          "purpose": "Send campus promotional announcements and tips.",
+          "recommendedChoice": "Deny",
+          "rationale": "Promotional alerts are not needed to complete a one-time QR check-in."
+        }
+      ]
+    },
+    {
+      "id": "A002",
+      "title": "UniShuttle Live",
+      "task": "Find the nearest campus bus stop and receive bus arrival alerts.",
+      "category": "Campus Services",
+      "imagePath": "assets/campus.svg",
+      "features": [
+        { "id": "f1", "label": "Find Nearest Bus Stop", "requiredPermissionIds": ["location"] },
+        { "id": "f2", "label": "Arrival Alert", "requiredPermissionIds": ["notifications"] },
+        { "id": "f3", "label": "View Bus Timetable", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A002",
+          "permissionId": "location",
+          "purpose": "Detect your current campus area to show the closest shuttle stop.",
+          "recommendedChoice": "Allow",
+          "rationale": "Location is required to identify the nearest bus stop accurately."
+        },
+        {
+          "scenarioId": "A002",
+          "permissionId": "camera",
+          "purpose": "Take photos of bus stops for community reviews.",
+          "recommendedChoice": "Deny",
+          "rationale": "Camera access is not required to check shuttle arrivals or find stops."
+        },
+        {
+          "scenarioId": "A002",
+          "permissionId": "microphone",
+          "purpose": "Use voice commands to search shuttle routes.",
+          "recommendedChoice": "Deny",
+          "rationale": "Standard taps work without needing microphone access."
+        },
+        {
+          "scenarioId": "A002",
+          "permissionId": "notifications",
+          "purpose": "Notify you five minutes before the campus shuttle arrives.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications are directly required for the Arrival Alert feature."
+        }
+      ]
+    },
+    {
+      "id": "A003",
+      "title": "KolejFix Report",
+      "task": "Submit a hostel maintenance ticket with a photo of the damaged item.",
+      "category": "Campus Services",
+      "imagePath": "assets/campus.svg",
+      "features": [
+        { "id": "f1", "label": "Attach Damage Photo", "requiredPermissionIds": ["camera"] },
+        { "id": "f2", "label": "Repair Status Updates", "requiredPermissionIds": ["notifications"] },
+        { "id": "f3", "label": "Read Maintenance FAQ", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A003",
+          "permissionId": "location",
+          "purpose": "Auto-fill your hostel block using live GPS.",
+          "recommendedChoice": "Deny",
+          "rationale": "You can type your room and block number manually without sharing GPS data."
+        },
+        {
+          "scenarioId": "A003",
+          "permissionId": "camera",
+          "purpose": "Capture a photo of the broken fixture for the maintenance team.",
+          "recommendedChoice": "Allow",
+          "rationale": "Camera access is required to attach photo proof to your ticket."
+        },
+        {
+          "scenarioId": "A003",
+          "permissionId": "microphone",
+          "purpose": "Record a voice note explaining the hostel issue.",
+          "recommendedChoice": "Deny",
+          "rationale": "Written descriptions are sufficient and no core feature requires audio."
+        },
+        {
+          "scenarioId": "A003",
+          "permissionId": "notifications",
+          "purpose": "Alert you when a technician is assigned or finishes the repair.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications are required for Repair Status Updates."
+        }
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "LibSeat Booker",
+      "task": "Reserve a quiet study desk in the campus library and get a check-in reminder.",
+      "category": "Campus Services",
+      "imagePath": "assets/campus.svg",
+      "features": [
+        { "id": "f1", "label": "Booking Reminder", "requiredPermissionIds": ["notifications"] },
+        { "id": "f2", "label": "Browse Floor Map", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A004",
+          "permissionId": "location",
+          "purpose": "Check how far you are from the library building.",
+          "recommendedChoice": "Deny",
+          "rationale": "Seat booking works online without needing your physical location."
+        },
+        {
+          "scenarioId": "A004",
+          "permissionId": "camera",
+          "purpose": "Upload a profile selfie for your library pass.",
+          "recommendedChoice": "Deny",
+          "rationale": "No booking feature requires the camera."
+        },
+        {
+          "scenarioId": "A004",
+          "permissionId": "microphone",
+          "purpose": "Measure noise levels in the study area.",
+          "recommendedChoice": "Deny",
+          "rationale": "Microphone access is unrelated to reserving a desk."
+        },
+        {
+          "scenarioId": "A004",
+          "permissionId": "notifications",
+          "purpose": "Remind you 15 minutes before your reserved slot begins.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications are needed so you do not miss your reserved time slot."
+        }
+      ]
+    },
+    {
+      "id": "A005",
+      "title": "SpeakEase Language",
+      "task": "Practice English pronunciation by recording short spoken phrases.",
+      "category": "Learning",
+      "imagePath": "assets/learning.svg",
+      "features": [
+        { "id": "f1", "label": "Record Pronunciation", "requiredPermissionIds": ["microphone"] },
+        { "id": "f2", "label": "Daily Practice Reminder", "requiredPermissionIds": ["notifications"] },
+        { "id": "f3", "label": "Read Vocabulary Notes", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A005",
+          "permissionId": "location",
+          "purpose": "Suggest local language study groups nearby.",
+          "recommendedChoice": "Deny",
+          "rationale": "Location is unnecessary for solo pronunciation practice."
+        },
+        {
+          "scenarioId": "A005",
+          "permissionId": "camera",
+          "purpose": "Record video of your mouth movement while speaking.",
+          "recommendedChoice": "Deny",
+          "rationale": "Audio recording alone is enough for the pronunciation exercise."
+        },
+        {
+          "scenarioId": "A005",
+          "permissionId": "microphone",
+          "purpose": "Capture your spoken phrases for playback and self-review.",
+          "recommendedChoice": "Allow",
+          "rationale": "Microphone access is essential for the Record Pronunciation feature."
+        },
+        {
+          "scenarioId": "A005",
+          "permissionId": "notifications",
+          "purpose": "Send a daily reminder to complete your 5-minute speaking drill.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications directly support the Daily Practice Reminder feature."
+        }
+      ]
+    },
+    {
+      "id": "A006",
+      "title": "NoteSnap Scanner",
+      "task": "Photograph lecture whiteboard slides and save them as neat study notes.",
+      "category": "Learning",
+      "imagePath": "assets/learning.svg",
+      "features": [
+        { "id": "f1", "label": "Scan Whiteboard", "requiredPermissionIds": ["camera"] },
+        { "id": "f2", "label": "Browse Saved Notes", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A006",
+          "permissionId": "location",
+          "purpose": "Tag every note with the lecture hall GPS coordinates.",
+          "recommendedChoice": "Deny",
+          "rationale": "Organising notes by subject name does not require GPS tracking."
+        },
+        {
+          "scenarioId": "A006",
+          "permissionId": "camera",
+          "purpose": "Capture clear photos of whiteboards and printed handouts.",
+          "recommendedChoice": "Allow",
+          "rationale": "Camera access is required for the core Scan Whiteboard feature."
+        },
+        {
+          "scenarioId": "A006",
+          "permissionId": "microphone",
+          "purpose": "Record lecture audio while snapping photos.",
+          "recommendedChoice": "Deny",
+          "rationale": "The task is only to scan whiteboard slides, not record audio."
+        },
+        {
+          "scenarioId": "A006",
+          "permissionId": "notifications",
+          "purpose": "Send weekly tips on note-taking apps and upgrades.",
+          "recommendedChoice": "Deny",
+          "rationale": "Marketing tips are not needed to scan or browse notes."
+        }
+      ]
+    },
+    {
+      "id": "A007",
+      "title": "LabVoice Quiz",
+      "task": "Answer oral revision flashcards aloud and track timed quiz alerts.",
+      "category": "Learning",
+      "imagePath": "assets/learning.svg",
+      "features": [
+        { "id": "f1", "label": "Voice Answer Mode", "requiredPermissionIds": ["microphone"] },
+        { "id": "f2", "label": "Quiz Countdown Alert", "requiredPermissionIds": ["notifications"] },
+        { "id": "f3", "label": "View Study Flashcards", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A007",
+          "permissionId": "location",
+          "purpose": "Compare quiz scores with students in your city.",
+          "recommendedChoice": "Deny",
+          "rationale": "Regional leaderboards are unnecessary for personal exam revision."
+        },
+        {
+          "scenarioId": "A007",
+          "permissionId": "camera",
+          "purpose": "Monitor your face to check study focus.",
+          "recommendedChoice": "Deny",
+          "rationale": "Camera monitoring is intrusive and not required for oral flashcards."
+        },
+        {
+          "scenarioId": "A007",
+          "permissionId": "microphone",
+          "purpose": "Listen to your spoken answers during oral revision drills.",
+          "recommendedChoice": "Allow",
+          "rationale": "Microphone access is required for Voice Answer Mode."
+        },
+        {
+          "scenarioId": "A007",
+          "permissionId": "notifications",
+          "purpose": "Alert you when a scheduled mock quiz timer ends.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications are required for the Quiz Countdown Alert feature."
+        }
+      ]
+    },
+    {
+      "id": "A008",
+      "title": "FieldBio Logger",
+      "task": "Photograph plant specimens and record their exact coordinates during fieldwork.",
+      "category": "Learning",
+      "imagePath": "assets/learning.svg",
+      "features": [
+        { "id": "f1", "label": "Tag Sample Location", "requiredPermissionIds": ["location"] },
+        { "id": "f2", "label": "Capture Specimen Photo", "requiredPermissionIds": ["camera"] },
+        { "id": "f3", "label": "Read Field Guide", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A008",
+          "permissionId": "location",
+          "purpose": "Attach GPS coordinates to each logged plant specimen.",
+          "recommendedChoice": "Allow",
+          "rationale": "Location is required to map where each biology specimen was found."
+        },
+        {
+          "scenarioId": "A008",
+          "permissionId": "camera",
+          "purpose": "Take photos of leaves and flowers for lab identification.",
+          "recommendedChoice": "Allow",
+          "rationale": "Camera access is required to capture specimen photos."
+        },
+        {
+          "scenarioId": "A008",
+          "permissionId": "microphone",
+          "purpose": "Record background nature sounds around the site.",
+          "recommendedChoice": "Deny",
+          "rationale": "Audio recording is not part of the plant logging task."
+        },
+        {
+          "scenarioId": "A008",
+          "permissionId": "notifications",
+          "purpose": "Send news about unrelated science competitions.",
+          "recommendedChoice": "Deny",
+          "rationale": "Notifications are not required for any fieldwork logging feature."
+        }
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "ClubMeet Events",
+      "task": "Discover student club activities near you and get event start reminders.",
+      "category": "Social Activities",
+      "imagePath": "assets/social.svg",
+      "features": [
+        { "id": "f1", "label": "Find Nearby Events", "requiredPermissionIds": ["location"] },
+        { "id": "f2", "label": "Event Start Reminder", "requiredPermissionIds": ["notifications"] },
+        { "id": "f3", "label": "Browse Club Directory", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A009",
+          "permissionId": "location",
+          "purpose": "Show club booths and talks happening closest to your current building.",
+          "recommendedChoice": "Allow",
+          "rationale": "Location is directly required for the Find Nearby Events feature."
+        },
+        {
+          "scenarioId": "A009",
+          "permissionId": "camera",
+          "purpose": "Share live event stories directly from the app.",
+          "recommendedChoice": "Deny",
+          "rationale": "Finding events and setting reminders does not need camera access."
+        },
+        {
+          "scenarioId": "A009",
+          "permissionId": "microphone",
+          "purpose": "Join voice chat rooms with event attendees.",
+          "recommendedChoice": "Deny",
+          "rationale": "Voice chat is unrelated to discovering campus club schedules."
+        },
+        {
+          "scenarioId": "A009",
+          "permissionId": "notifications",
+          "purpose": "Remind you 30 minutes before your saved club event starts.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications are required for the Event Start Reminder feature."
+        }
+      ]
+    },
+    {
+      "id": "A010",
+      "title": "CampusVlog Studio",
+      "task": "Record short club promotional video clips with voice narration.",
+      "category": "Social Activities",
+      "imagePath": "assets/social.svg",
+      "features": [
+        { "id": "f1", "label": "Record Video Clip", "requiredPermissionIds": ["camera", "microphone"] },
+        { "id": "f2", "label": "Preview Editing Tips", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A010",
+          "permissionId": "location",
+          "purpose": "Stamp your exact GPS address onto exported videos.",
+          "recommendedChoice": "Deny",
+          "rationale": "Sharing exact GPS coordinates in public club videos is unnecessary."
+        },
+        {
+          "scenarioId": "A010",
+          "permissionId": "camera",
+          "purpose": "Record video footage for your student club promotion.",
+          "recommendedChoice": "Allow",
+          "rationale": "Camera access is required to film video clips."
+        },
+        {
+          "scenarioId": "A010",
+          "permissionId": "microphone",
+          "purpose": "Capture voice narration while filming the clip.",
+          "recommendedChoice": "Allow",
+          "rationale": "Microphone access is required together with the camera for narrated videos."
+        },
+        {
+          "scenarioId": "A010",
+          "permissionId": "notifications",
+          "purpose": "Send alerts about trending video filters.",
+          "recommendedChoice": "Deny",
+          "rationale": "Filter alerts are not required to record or edit club clips."
+        }
+      ]
+    },
+    {
+      "id": "A011",
+      "title": "RunClub Tracker",
+      "task": "Track your evening campus jogging route and get group run start alerts.",
+      "category": "Social Activities",
+      "imagePath": "assets/social.svg",
+      "features": [
+        { "id": "f1", "label": "Track Jogging Route", "requiredPermissionIds": ["location"] },
+        { "id": "f2", "label": "Group Run Alert", "requiredPermissionIds": ["notifications"] },
+        { "id": "f3", "label": "View Stretching Guide", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A011",
+          "permissionId": "location",
+          "purpose": "Measure jogging distance and map your running path.",
+          "recommendedChoice": "Allow",
+          "rationale": "Location is required to track route distance accurately."
+        },
+        {
+          "scenarioId": "A011",
+          "permissionId": "camera",
+          "purpose": "Take post-run selfies for the club wall.",
+          "recommendedChoice": "Deny",
+          "rationale": "Camera access is optional and not required to track a run."
+        },
+        {
+          "scenarioId": "A011",
+          "permissionId": "microphone",
+          "purpose": "Use voice chat while jogging with teammates.",
+          "recommendedChoice": "Deny",
+          "rationale": "No route tracking feature requires microphone access."
+        },
+        {
+          "scenarioId": "A011",
+          "permissionId": "notifications",
+          "purpose": "Alert you when the weekly campus group run is about to begin.",
+          "recommendedChoice": "Allow",
+          "rationale": "Notifications are required for the Group Run Alert feature."
+        }
+      ]
+    },
+    {
+      "id": "A012",
+      "title": "ChoirSync Practice",
+      "task": "Record solo vocal rehearsals and review lyrics with choir members.",
+      "category": "Social Activities",
+      "imagePath": "assets/social.svg",
+      "features": [
+        { "id": "f1", "label": "Record Vocal Track", "requiredPermissionIds": ["microphone"] },
+        { "id": "f2", "label": "Read Lyrics Sheet", "requiredPermissionIds": [] }
+      ],
+      "requests": [
+        {
+          "scenarioId": "A012",
+          "permissionId": "location",
+          "purpose": "Show where choir members are practicing on a map.",
+          "recommendedChoice": "Deny",
+          "rationale": "Sharing home or hostel location is unnecessary for vocal practice."
+        },
+        {
+          "scenarioId": "A012",
+          "permissionId": "camera",
+          "purpose": "Film video during audio-only vocal warmups.",
+          "recommendedChoice": "Deny",
+          "rationale": "Vocal rehearsal only needs audio, not video."
+        },
+        {
+          "scenarioId": "A012",
+          "permissionId": "microphone",
+          "purpose": "Record your singing track for choir harmony practice.",
+          "recommendedChoice": "Allow",
+          "rationale": "Microphone access is directly required for the Record Vocal Track feature."
+        },
+        {
+          "scenarioId": "A012",
+          "permissionId": "notifications",
+          "purpose": "Send music store advertisements and partner offers.",
+          "recommendedChoice": "Deny",
+          "rationale": "Promotional notifications are not needed to record or read lyrics."
+        }
+      ]
+    }
+  ]
+}

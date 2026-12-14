@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scenario Directory | Digital Privacy Permission Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <a href="#mainContent" class="visually-hidden-focusable p-2 bg-primary text-white">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="directory.html">Scenario Directory</a></li>
+            <li class="nav-item"><a class="nav-link" href="workbench.html?id=A001">Workbench</a></li>
+            <li class="nav-item"><a class="nav-link" href="reviews.html">My Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About & Help</a></li>
+          </ul>
+          <button id="themeBtn" type="button" class="btn btn-outline-light btn-sm">Theme: Light</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container my-4">
+    <h1 class="h2 mb-3">Scenario Directory</h1>
+
+    <!-- Kotak Search & Filter -->
+    <section class="card p-3 mb-4" aria-label="Search and filter scenarios">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="searchInput" class="form-label fw-bold">Search Title or Task</label>
+          <input type="text" id="searchInput" class="form-control" placeholder="e.g. QR, shuttle, photo...">
+        </div>
+        <div class="col-md-2">
+          <label for="categoryFilter" class="form-label fw-bold">Category</label>
+          <select id="categoryFilter" class="form-select">
+            <option value="All">All</option>
+            <option value="Campus Services">Campus Services</option>
+            <option value="Learning">Learning</option>
+            <option value="Social Activities">Social Activities</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label for="permFilter" class="form-label fw-bold">Feature Requires</label>
+          <select id="permFilter" class="form-select">
+            <option value="All">All</option>
+            <option value="location">Location</option>
+            <option value="camera">Camera</option>
+            <option value="microphone">Microphone</option>
+            <option value="notifications">Notifications</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label for="statusFilter" class="form-label fw-bold">Review Status</label>
+          <select id="statusFilter" class="form-select">
+            <option value="All">All</option>
+            <option value="Reviewed">Reviewed</option>
+            <option value="Unreviewed">Unreviewed</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label for="sortSelect" class="form-label fw-bold">Sort By</label>
+          <select id="sortSelect" class="form-select">
+            <option value="az">Title A–Z</option>
+            <option value="reviewed">Reviewed First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+        <p id="resultCount" class="mb-0 fw-bold" aria-live="polite">Loading scenarios...</p>
+        <button id="clearBtn" type="button" class="btn btn-outline-secondary btn-sm">Clear Filters</button>
+      </div>
+    </section>
+
+    <!-- Senarai Kad 12 App -->
+    <div id="scenarioList" class="row g-3"></div>
+  </main>
+
+  <footer class="container text-center text-muted small py-3 border-top">
+    ITT588 Front-End Technologies — Group 7
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let allScenarios = [];
+    let appState = null;
+
+    // Fungsi tapis & susun 12 app
+    function renderDirectory() {
+      let query = document.getElementById("searchInput").value.trim().toLowerCase();
+      let category = document.getElementById("categoryFilter").value;
+      let reqPerm = document.getElementById("permFilter").value;
+      let status = document.getElementById("statusFilter").value;
+      let sortBy = document.getElementById("sortSelect").value;
+
+      let matched = [];
+
+      // Loop semua 12 scenario dan tapis guna logik AND
+      for (let i = 0; i < allScenarios.length; i++) {
+        let sc = allScenarios[i];
+        let isReviewed = Boolean(appState.reviews[sc.id]);
+
+        // 1. Semak carian teks (tak kira huruf besar/kecil)
+        let matchQuery = sc.title.toLowerCase().includes(query) || sc.task.toLowerCase().includes(query);
+        if (query && !matchQuery) continue;
+
+        // 2. Semak kategori
+        if (category !== "All" && sc.category !== category) continue;
+
+        // 3. Semak permission yang diperlukan oleh FEATURE (bukan semua request)
+        if (reqPerm !== "All") {
+          let hasPerm = false;
+          for (let j = 0; j < sc.features.length; j++) {
+            if (sc.features[j].requiredPermissionIds.includes(reqPerm)) {
+              hasPerm = true;
+            }
+          }
+          if (!hasPerm) continue;
+        }
+
+        // 4. Semak status review
+        if (status === "Reviewed" && !isReviewed) continue;
+        if (status === "Unreviewed" && isReviewed) continue;
+
+        matched.push(sc);
+      }
+
+      // Susun (Sort)
+      matched.sort(function (a, b) {
+        if (sortBy === "reviewed") {
+          let aRev = appState.reviews[a.id] ? 1 : 0;
+          let bRev = appState.reviews[b.id] ? 1 : 0;
+          if (aRev !== bRev) return bRev - aRev;
+        }
+        return a.title.localeCompare(b.title);
+      });
+
+      // Papar jumlah keputusan
+      document.getElementById("resultCount").textContent =
+        "Showing " + matched.length + " of " + allScenarios.length + " scenarios";
+
+      // Bina kad HTML
+      let listDiv = document.getElementById("scenarioList");
+      if (matched.length === 0) {
+        listDiv.innerHTML = '<div class="col-12"><div class="alert alert-warning">No scenarios match your current filters.</div></div>';
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < matched.length; i++) {
+        let sc = matched[i];
+        let isReviewed = Boolean(appState.reviews[sc.id]);
+        let badge = isReviewed
+          ? '<span class="badge bg-success">✓ Reviewed</span>'
+          : '<span class="badge bg-secondary">○ Unreviewed</span>';
+
+        html += `
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100 p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-primary">${sc.category}</span>
+                ${badge}
+              </div>
+              <h2 class="h5">${sc.id}: ${sc.title}</h2>
+              <p class="small flex-grow-1">${sc.task}</p>
+              <div class="d-flex gap-2 mt-2">
+                <a href="details.html?id=${sc.id}" class="btn btn-outline-primary btn-sm flex-grow-1">View Details</a>
+                <a href="workbench.html?id=${sc.id}" class="btn btn-primary btn-sm flex-grow-1">Workbench</a>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+      listDiv.innerHTML = html;
+    }
+
+    async function startDirectory() {
+      try {
+        let catalogue = await loadCatalogue();
+        appState = loadState(catalogue);
+        allScenarios = catalogue.scenarios;
+        initTheme(appState);
+
+        // Pasang event listener untuk setiap filter
+        document.getElementById("searchInput").oninput = renderDirectory;
+        document.getElementById("categoryFilter").onchange = renderDirectory;
+        document.getElementById("permFilter").onchange = renderDirectory;
+        document.getElementById("statusFilter").onchange = renderDirectory;
+        document.getElementById("sortSelect").onchange = renderDirectory;
+
+        document.getElementById("clearBtn").onclick = function () {
+          document.getElementById("searchInput").value = "";
+          document.getElementById("categoryFilter").value = "All";
+          document.getElementById("permFilter").value = "All";
+          document.getElementById("statusFilter").value = "All";
+          document.getElementById("sortSelect").value = "az";
+          renderDirectory();
+        };
+
+        renderDirectory();
+      } catch (err) {
+        document.getElementById("scenarioList").innerHTML =
+          '<div class="alert alert-danger">⚠️ Failed to load data/scenarios.json. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button></div>';
+      }
+    }
+    startDirectory();
+  </script>
+</body>
+</html>

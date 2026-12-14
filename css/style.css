@@ -1,0 +1,36 @@
+/* 1. Garisan jelas bila tekan Tab (untuk pengguna keyboard) */
+a:focus, button:focus, input:focus, select:focus {
+  outline: 3px solid #0d6efd !important;
+  outline-offset: 2px;
+}
+
+/* 2. Tema High-Contrast (hitam + putih + kuning) */
+body.high-contrast {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+body.high-contrast .card,
+body.high-contrast .list-group-item,
+body.high-contrast .form-control,
+body.high-contrast .form-select {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+body.high-contrast .btn-primary {
+  background-color: #ffdd00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  font-weight: bold;
+}
+
+/* 3. Print CSS: sorok menu & butang bila tekan Print Reviews */
+@media print {
+  .no-print, nav, footer {
+    display: none !important;
+  }
+  .card {
+    border: 1px solid #000000 !important;
+    break-inside: avoid;
+  }
+}
