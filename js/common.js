@@ -17,29 +17,72 @@ function loadState(catalogue) {
   for (let i = 0; i < catalogue.scenarios.length; i++) {
     validIds.push(catalogue.scenarios[i].id);
   }
+  let validPerms = ["location", "camera", "microphone", "notifications"];
 
   try {
     let raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState;
 
     let saved = JSON.parse(raw);
+    let cleanTheme = "light";
+    if (saved.theme === "high-contrast") {
+      cleanTheme = "high-contrast";
+    }
+
     let clean = {
-      theme: saved.theme === "high-contrast" ? "high-contrast" : "light",
+      theme: cleanTheme,
       drafts: {},
       reviews: {}
     };
 
-    // Semak supaya hanya ID scenario yang sah sahaja diterima
+    // Semak drafts: terima ID sah dan nilai Allow/Deny/null sahaja
     if (saved.drafts) {
       for (let id in saved.drafts) {
-        if (validIds.includes(id)) clean.drafts[id] = saved.drafts[id];
+        if (validIds.includes(id) && saved.drafts[id] && saved.drafts[id].choices) {
+          let cleanChoices = {};
+          for (let i = 0; i < validPerms.length; i++) {
+            let p = validPerms[i];
+            let val = saved.drafts[id].choices[p];
+            if (val === "Allow" || val === "Deny") {
+              cleanChoices[p] = val;
+            } else {
+              cleanChoices[p] = null;
+            }
+          }
+          clean.drafts[id] = {
+            choices: cleanChoices,
+            checked: Boolean(saved.drafts[id].checked)
+          };
+        }
       }
     }
+
+    // Semak saved reviews: terima ID sah dan wajib lengkap 4 pilihan Allow/Deny
     if (saved.reviews) {
       for (let id in saved.reviews) {
-        if (validIds.includes(id)) clean.reviews[id] = saved.reviews[id];
+        if (validIds.includes(id) && saved.reviews[id] && saved.reviews[id].choices) {
+          let allValid = true;
+          let cleanChoices = {};
+          for (let i = 0; i < validPerms.length; i++) {
+            let p = validPerms[i];
+            let val = saved.reviews[id].choices[p];
+            if (val === "Allow" || val === "Deny") {
+              cleanChoices[p] = val;
+            } else {
+              allValid = false;
+            }
+          }
+          if (allValid) {
+            clean.reviews[id] = {
+              scenarioId: id,
+              choices: cleanChoices,
+              savedAt: saved.reviews[id].savedAt || "-"
+            };
+          }
+        }
       }
     }
+
     return clean;
   } catch (err) {
     // Kalau localStorage rosak atau disekat, guna state kosong supaya app tak crash
@@ -74,9 +117,18 @@ function initTheme(state) {
 
   let btn = document.getElementById("themeBtn");
   if (btn) {
-    btn.textContent = state.theme === "high-contrast" ? "Theme: High Contrast" : "Theme: Light";
+    if (state.theme === "high-contrast") {
+      btn.textContent = "Theme: High Contrast";
+    } else {
+      btn.textContent = "Theme: Light";
+    }
+
     btn.onclick = function () {
-      state.theme = state.theme === "light" ? "high-contrast" : "light";
+      if (state.theme === "light") {
+        state.theme = "high-contrast";
+      } else {
+        state.theme = "light";
+      }
       saveState(state);
       initTheme(state);
     };
