@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-light">
-  <!-- Skip link untuk pengguna keyboard -->
+  <!-- Skip link so keyboard users can jump straight to the main content -->
   <a href="#mainContent" class="visually-hidden-focusable p-2 bg-primary text-white">Skip to main content</a>
 
-  <!-- Navbar -->
+  <!-- Top navigation bar -->
   <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <a class="navbar-brand fw-bold" href="index.html">Privacy Explorer</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -34,20 +34,20 @@
     </nav>
   </header>
 
-  <!-- Isi Utama -->
+  <!-- Main page content -->
   <main id="mainContent" class="container my-4">
     <div class="card p-4 shadow-sm mb-4">
       <h1 class="h2 mb-3">Digital Privacy Permission Explorer</h1>
       <p class="lead">
-        Learn how mobile app permissions (Location, Camera, Microphone, and Notifications) connect to app features before you press Allow or Deny.
+        Lets Learn how mobile app permissions (Location, Camera, Microphone, and Notifications) connect to app features before you press Allow or Deny.
       </p>
 
-      <!-- Notis Simulasi Wajib -->
+      <!-- Simulation notice -->
       <div class="alert alert-info border-2" role="note">
-        <strong>ℹ️ Simulation Notice:</strong> All 12 apps here are fictional classroom scenarios. Choices you make are simulated only—this app never requests real device permissions, never inspects installed apps, and saves progress locally in this browser only.
+        <strong>Simulation Notice:</strong> All 12 apps here are example classroom scenarios. Choices you make are simulated only, this app never requests any real device permissions, and save the progress locally in this browser only.
       </div>
 
-      <!-- Jumlah Scenario Sudah Di-Review -->
+      <!-- Number of scenarios already reviewed -->
       <div class="card p-3 mb-3">
         <h2 class="h5 mb-1">Your Progress</h2>
         <p class="mb-0" id="progressText">Loading progress...</p>
@@ -61,7 +61,7 @@
   </main>
 
   <footer class="container text-center text-muted small py-3 border-top">
-    ITT588 Front-End Technologies — Group 7 (Educational Simulation Only)
+    ITT588 Front-End Technologies — Group 7
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
@@ -73,14 +73,17 @@
         let state = loadState(catalogue);
         initTheme(state);
 
-        // Kira berapa scenario sudah ada dalam saved reviews
-        let reviewedCount = Object.keys(state.reviews).length;
+        // Count how many scenarios are in saved reviews using a simple loop
+        let reviewedCount = 0;
+        for (let id in state.reviews) {
+          reviewedCount = reviewedCount + 1;
+        }
         let total = catalogue.scenarios.length;
-        document.getElementById("progressText").textContent =
+        document.getElementById("progressText").innerHTML =
           "✓ " + reviewedCount + " of " + total + " scenarios reviewed and saved.";
       } catch (err) {
         document.getElementById("progressText").innerHTML =
-          '⚠️ Failed to load scenarios. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button>';
+          'Failed to load scenarios. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button>';
       }
     }
     startHome();

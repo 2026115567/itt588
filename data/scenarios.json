@@ -12,7 +12,6 @@
       "title": "CampusQR Check-In",
       "task": "Scan a QR code in class to mark your attendance.",
       "category": "Campus Services",
-      "imagePath": "assets/campus.svg",
       "features": [
         { "id": "f1", "label": "Scan QR", "requiredPermissionIds": ["camera"] },
         { "id": "f2", "label": "View Instructions", "requiredPermissionIds": [] }
@@ -53,7 +52,6 @@
       "title": "UniShuttle Live",
       "task": "Find the closest campus bus stop and get alerts when the bus is coming.",
       "category": "Campus Services",
-      "imagePath": "assets/campus.svg",
       "features": [
         { "id": "f1", "label": "Find Nearest Bus Stop", "requiredPermissionIds": ["location"] },
         { "id": "f2", "label": "Arrival Alert", "requiredPermissionIds": ["notifications"] },
@@ -95,7 +93,6 @@
       "title": "KolejFix Report",
       "task": "Send a hostel repair report with a photo of the broken item.",
       "category": "Campus Services",
-      "imagePath": "assets/campus.svg",
       "features": [
         { "id": "f1", "label": "Attach Damage Photo", "requiredPermissionIds": ["camera"] },
         { "id": "f2", "label": "Repair Status Updates", "requiredPermissionIds": ["notifications"] },
@@ -137,7 +134,6 @@
       "title": "LibSeat Booker",
       "task": "Book a study desk in the library and get a reminder before your time starts.",
       "category": "Campus Services",
-      "imagePath": "assets/campus.svg",
       "features": [
         { "id": "f1", "label": "Booking Reminder", "requiredPermissionIds": ["notifications"] },
         { "id": "f2", "label": "Browse Floor Map", "requiredPermissionIds": [] }
@@ -178,7 +174,6 @@
       "title": "SpeakEase Language",
       "task": "Practice English speaking by recording short sentences.",
       "category": "Learning",
-      "imagePath": "assets/learning.svg",
       "features": [
         { "id": "f1", "label": "Record Pronunciation", "requiredPermissionIds": ["microphone"] },
         { "id": "f2", "label": "Daily Practice Reminder", "requiredPermissionIds": ["notifications"] },
@@ -220,7 +215,6 @@
       "title": "NoteSnap Scanner",
       "task": "Take photos of lecture whiteboards and save them as study notes.",
       "category": "Learning",
-      "imagePath": "assets/learning.svg",
       "features": [
         { "id": "f1", "label": "Scan Whiteboard", "requiredPermissionIds": ["camera"] },
         { "id": "f2", "label": "Browse Saved Notes", "requiredPermissionIds": [] }
@@ -261,7 +255,6 @@
       "title": "LabVoice Quiz",
       "task": "Answer study flashcards out loud and get quiz timer alerts.",
       "category": "Learning",
-      "imagePath": "assets/learning.svg",
       "features": [
         { "id": "f1", "label": "Voice Answer Mode", "requiredPermissionIds": ["microphone"] },
         { "id": "f2", "label": "Quiz Countdown Alert", "requiredPermissionIds": ["notifications"] },
@@ -303,7 +296,6 @@
       "title": "FieldBio Logger",
       "task": "Take photos of plants and save their GPS location during science fieldwork.",
       "category": "Learning",
-      "imagePath": "assets/learning.svg",
       "features": [
         { "id": "f1", "label": "Tag Sample Location", "requiredPermissionIds": ["location"] },
         { "id": "f2", "label": "Capture Specimen Photo", "requiredPermissionIds": ["camera"] },
@@ -345,7 +337,6 @@
       "title": "ClubMeet Events",
       "task": "Find student club events near you and get reminders before they start.",
       "category": "Social Activities",
-      "imagePath": "assets/social.svg",
       "features": [
         { "id": "f1", "label": "Find Nearby Events", "requiredPermissionIds": ["location"] },
         { "id": "f2", "label": "Event Start Reminder", "requiredPermissionIds": ["notifications"] },
@@ -387,7 +378,6 @@
       "title": "CampusVlog Studio",
       "task": "Record short club promo videos with your voice.",
       "category": "Social Activities",
-      "imagePath": "assets/social.svg",
       "features": [
         { "id": "f1", "label": "Record Video Clip", "requiredPermissionIds": ["camera", "microphone"] },
         { "id": "f2", "label": "Preview Editing Tips", "requiredPermissionIds": [] }
@@ -428,7 +418,6 @@
       "title": "RunClub Tracker",
       "task": "Track your campus jogging route and get alerts when group runs start.",
       "category": "Social Activities",
-      "imagePath": "assets/social.svg",
       "features": [
         { "id": "f1", "label": "Track Jogging Route", "requiredPermissionIds": ["location"] },
         { "id": "f2", "label": "Group Run Alert", "requiredPermissionIds": ["notifications"] },
@@ -470,7 +459,6 @@
       "title": "ChoirSync Practice",
       "task": "Record your singing practice and read lyrics with choir members.",
       "category": "Social Activities",
-      "imagePath": "assets/social.svg",
       "features": [
         { "id": "f1", "label": "Record Vocal Track", "requiredPermissionIds": ["microphone"] },
         { "id": "f2", "label": "Read Lyrics Sheet", "requiredPermissionIds": [] }

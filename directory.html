@@ -14,7 +14,7 @@
   <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <a class="navbar-brand fw-bold" href="index.html">Privacy Explorer</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -35,7 +35,7 @@
   <main id="mainContent" class="container my-4">
     <h1 class="h2 mb-3">Scenario Directory</h1>
 
-    <!-- Kotak Search & Filter -->
+    <!-- Search and filter box -->
     <section class="card p-3 mb-4" aria-label="Search and filter scenarios">
       <div class="row g-3">
         <div class="col-md-4">
@@ -84,7 +84,7 @@
       </div>
     </section>
 
-    <!-- Senarai Kad 12 App -->
+    <!-- Cards for all matching app scenarios -->
     <div id="scenarioList" class="row g-3"></div>
   </main>
 
@@ -98,7 +98,7 @@
     let allScenarios = [];
     let appState = null;
 
-    // Fungsi tapis & susun 12 app
+    // Filter and sort the 12 app scenarios
     function renderDirectory() {
       let query = document.getElementById("searchInput").value.trim().toLowerCase();
       let category = document.getElementById("categoryFilter").value;
@@ -108,19 +108,22 @@
 
       let matched = [];
 
-      // Loop semua 12 scenario dan tapis guna logik AND
+      // Loop through all 12 scenarios and keep only the ones that match every filter (AND logic)
       for (let i = 0; i < allScenarios.length; i++) {
         let sc = allScenarios[i];
-        let isReviewed = Boolean(appState.reviews[sc.id]);
+        let isReviewed = false;
+        if (appState.reviews[sc.id]) {
+          isReviewed = true;
+        }
 
-        // 1. Semak carian teks (tak kira huruf besar/kecil)
+        // 1. Check search text (ignores uppercase and lowercase)
         let matchQuery = sc.title.toLowerCase().includes(query) || sc.task.toLowerCase().includes(query);
         if (query && !matchQuery) continue;
 
-        // 2. Semak kategori
+        // 2. Check selected category
         if (category !== "All" && sc.category !== category) continue;
 
-        // 3. Semak permission yang diperlukan oleh FEATURE (bukan semua request)
+        // 3. Check permissions required by the app's features (not all requests)
         if (reqPerm !== "All") {
           let hasPerm = false;
           for (let j = 0; j < sc.features.length; j++) {
@@ -131,14 +134,14 @@
           if (!hasPerm) continue;
         }
 
-        // 4. Semak status review
+        // 4. Check review status (Reviewed or Unreviewed)
         if (status === "Reviewed" && !isReviewed) continue;
         if (status === "Unreviewed" && isReviewed) continue;
 
         matched.push(sc);
       }
 
-      // Susun (Sort)
+      // Sort the matching scenarios
       matched.sort(function (a, b) {
         if (sortBy === "reviewed") {
           let aRev = 0;
@@ -154,11 +157,11 @@
         return a.title.localeCompare(b.title);
       });
 
-      // Papar jumlah keputusan
-      document.getElementById("resultCount").textContent =
+      // Show how many scenarios match
+      document.getElementById("resultCount").innerHTML =
         "Showing " + matched.length + " of " + allScenarios.length + " scenarios";
 
-      // Bina kad HTML
+      // Build the HTML cards
       let listDiv = document.getElementById("scenarioList");
       if (matched.length === 0) {
         listDiv.innerHTML = '<div class="col-12"><div class="alert alert-warning">No scenarios match your current filters.</div></div>';
@@ -168,9 +171,8 @@
       let html = "";
       for (let i = 0; i < matched.length; i++) {
         let sc = matched[i];
-        let isReviewed = Boolean(appState.reviews[sc.id]);
         let badge = "";
-        if (isReviewed) {
+        if (appState.reviews[sc.id]) {
           badge = '<span class="badge bg-success">✓ Reviewed</span>';
         } else {
           badge = '<span class="badge bg-secondary">○ Unreviewed</span>';
@@ -203,7 +205,7 @@
         allScenarios = catalogue.scenarios;
         initTheme(appState);
 
-        // Pasang event listener untuk setiap filter
+        // Re-run the filter whenever the user types or changes a dropdown
         document.getElementById("searchInput").oninput = renderDirectory;
         document.getElementById("categoryFilter").onchange = renderDirectory;
         document.getElementById("permFilter").onchange = renderDirectory;
@@ -222,7 +224,7 @@
         renderDirectory();
       } catch (err) {
         document.getElementById("scenarioList").innerHTML =
-          '<div class="alert alert-danger">⚠️ Failed to load data/scenarios.json. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button></div>';
+          '<div class="alert alert-danger">Failed to load data/scenarios.json. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button></div>';
       }
     }
     startDirectory();

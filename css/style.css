@@ -1,10 +1,10 @@
-/* 1. Garisan jelas bila tekan Tab (untuk pengguna keyboard) */
+/* 1. Clear outline when pressing Tab (helps keyboard users see focus) */
 a:focus, button:focus, input:focus, select:focus {
   outline: 3px solid #0d6efd !important;
   outline-offset: 2px;
 }
 
-/* 2. Tema High-Contrast (hitam + putih + kuning) */
+/* 2. High-Contrast theme (black background, white text, yellow main buttons) */
 body.high-contrast {
   background-color: #000000 !important;
   color: #ffffff !important;
@@ -33,7 +33,7 @@ body.high-contrast .btn-outline-primary {
   border: 2px solid #ffffff !important;
 }
 
-/* 3. Hormati tetapan kurangkan animasi (WCAG / Seksyen 6) */
+/* 3. Respect the user's reduced-motion setting for accessibility */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -42,7 +42,7 @@ body.high-contrast .btn-outline-primary {
   }
 }
 
-/* 4. Print CSS: sorok menu & butang bila tekan Print Reviews */
+/* 4. Print CSS: hide menus, footers, and buttons when printing reviews */
 @media print {
   .no-print, nav, footer {
     display: none !important;

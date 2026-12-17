@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scenario Details | Digital Privacy Permission Explorer</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="icon" type="image/png" href="media/shield-lock-fill2.png">
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,7 +14,7 @@
   <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <a class="navbar-brand fw-bold" href="index.html">Privacy Explorer</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -50,11 +50,11 @@
         let state = loadState(catalogue);
         initTheme(state);
 
-        // Ambil ?id=... dari URL
+        // Get the scenario ID from the URL (for example: ?id=A001)
         let params = new URLSearchParams(window.location.search);
         let id = params.get("id");
 
-        // Cari scenario yang sepadan
+        // Find the scenario that matches this ID
         let scenario = null;
         for (let i = 0; i < catalogue.scenarios.length; i++) {
           if (catalogue.scenarios[i].id === id) {
@@ -62,11 +62,11 @@
           }
         }
 
-        // Jika ID tiada atau tidak sah (Recovery route - F03)
+        // If the ID is missing or wrong, show a message and a link back to the directory (F03)
         if (!scenario) {
           area.innerHTML = `
             <div class="alert alert-danger border-2">
-              <h1 class="h4">⚠️ Scenario Not Found</h1>
+              <h1 class="h4">Scenario Not Found</h1>
               <p>The scenario ID "<strong>${id || "none"}</strong>" does not exist in our catalogue.</p>
               <a href="directory.html" class="btn btn-primary">← Back to Scenario Directory</a>
             </div>
@@ -74,14 +74,14 @@
           return;
         }
 
-        // Senarai 4 permission request & sebabnya
+        // Build the list of 4 permission requests and why the app asks for them
         let reqHtml = "";
         for (let i = 0; i < scenario.requests.length; i++) {
           let r = scenario.requests[i];
           reqHtml += `<li class="list-group-item"><strong>${r.permissionId.toUpperCase()}:</strong> ${r.purpose}</li>`;
         }
 
-        // Senarai feature & permission wajibnya
+        // Build the list of features and which permissions each one needs
         let featHtml = "";
         for (let i = 0; i < scenario.features.length; i++) {
           let f = scenario.features[i];
@@ -101,7 +101,7 @@
             <p class="lead">${scenario.task}</p>
 
             <div class="alert alert-info py-2 small">
-              <strong>ℹ️ Simulation Only:</strong> Changing settings in this simulator does not affect any real app or browser permission.
+              <strong>Simulation Only:</strong> Changing settings in this simulator does not affect any real app or browser permission.
             </div>
 
             <h2 class="h5 mt-3">Requested Permissions & Purposes</h2>
@@ -118,7 +118,7 @@
         `;
       } catch (err) {
         area.innerHTML =
-          '<div class="alert alert-danger">⚠️ Unable to load scenario data. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button></div>';
+          '<div class="alert alert-danger">Unable to load scenario data. <button class="btn btn-sm btn-primary ms-2" onclick="location.reload()">Retry</button></div>';
       }
     }
     startDetails();

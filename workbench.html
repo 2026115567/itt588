@@ -46,7 +46,7 @@
     let scenario = null;
     let appState = null;
 
-    // Ambil atau cipta draft kosong untuk scenario ini
+    // Get the draft for this scenario, or create an empty one if it does not exist
     function getDraft() {
       if (!appState.drafts[scenario.id]) {
         appState.drafts[scenario.id] = {
@@ -57,7 +57,7 @@
       return appState.drafts[scenario.id];
     }
 
-    // Semak sama ada draft berbeza daripada saved review
+    // Check if the current draft is different from the saved review
     function hasUnsavedDiff(draft, saved) {
       if (!saved) return false;
       let perms = ["location", "camera", "microphone", "notifications"];
@@ -67,7 +67,7 @@
       return false;
     }
 
-    // Papar seluruh Workbench
+    // Draw the entire Workbench page
     function renderWorkbench(errorMsg, saveSuccessMsg) {
       let area = document.getElementById("workbenchArea");
       let draft = getDraft();
@@ -78,7 +78,7 @@
         unsavedNotice = '<div class="alert alert-warning py-2"><strong>Unsaved Draft Changes:</strong> Your current choices differ from your saved review snapshot.</div>';
       }
 
-      // Bina 4 kawalan radio (Allow / Deny)
+      // Build the 4 radio button groups (Allow or Deny)
       let controlsHtml = "";
       for (let i = 0; i < scenario.requests.length; i++) {
         let req = scenario.requests[i];
@@ -125,7 +125,7 @@
         `;
       }
 
-      // Bahagian keputusan selepas tekan Check Choices
+      // Show feedback after the user clicks Check Choices
       let feedbackHtml = "";
       if (draft.checked) {
         let res = evaluateChoices(scenario, draft.choices);
@@ -196,7 +196,7 @@
         `;
       }
 
-      // Sediakan mesej ralat, kejayaan, dan status butang Save
+      // Prepare error messages, success messages, and the Save button state
       let errorHtml = "";
       if (errorMsg) {
         errorHtml = `<div class="alert alert-danger" role="alert">${errorMsg}</div>`;
@@ -252,17 +252,17 @@
       `;
     }
 
-    // Dipanggil setiap kali user klik Allow/Deny
+    // Runs every time the user picks Allow or Deny
     function updateChoice(permId, value) {
       let draft = getDraft();
       draft.choices[permId] = value;
-      // Edit pilihan akan batalkan status checked (syarat F06)
+      // Changing a choice cancels the checked status so the user must check again (F06)
       draft.checked = false;
       saveState(appState);
       renderWorkbench();
     }
 
-    // Dipanggil bila tekan Check Choices
+    // Runs when the user clicks Check Choices
     function handleCheck() {
       let draft = getDraft();
       let res = evaluateChoices(scenario, draft.choices);
@@ -277,18 +277,18 @@
       renderWorkbench();
     }
 
-    // Dipanggil bila tekan Save Review
+    // Runs when the user clicks Save Review
     function handleSave() {
       let draft = getDraft();
       if (!draft.checked) return;
 
-      // Jika sudah ada saved review, minta pengesahan sebelum ganti (syarat F06)
+      // Ask the user to confirm before replacing an existing saved review (F06)
       if (appState.reviews[scenario.id]) {
         let ok = confirm("A saved review already exists for " + scenario.title + " (" + scenario.id + "). Replace it with your new checked choices?");
         if (!ok) return;
       }
 
-      // Simpan salinan (snapshot) berasingan daripada draft
+      // Save a separate copy (snapshot) so editing the draft later won't change it
       appState.reviews[scenario.id] = {
         scenarioId: scenario.id,
         choices: {

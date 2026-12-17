@@ -33,7 +33,7 @@
   </header>
 
   <main id="mainContent" class="container my-4">
-    <!-- Tajuk Laporan (Nampak kat skrin & masa Print) -->
+    <!-- Report header (shows on screen and when printed) -->
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
       <div>
         <h1 class="h2 mb-0">Digital Privacy Permission Explorer — Saved Reviews</h1>
@@ -44,10 +44,10 @@
       </div>
     </div>
 
-    <!-- Ringkasan Keseluruhan -->
+    <!-- Overall summary -->
     <section id="summaryBox" class="card p-3 mb-4"></section>
 
-    <!-- Senarai Saved Reviews -->
+    <!-- List of saved reviews -->
     <div id="reviewsList"></div>
   </main>
 
@@ -80,13 +80,18 @@
     }
 
     function renderReviews() {
-      document.getElementById("reportDate").textContent = "Report generated: " + new Date().toLocaleString();
+      document.getElementById("reportDate").innerHTML = "Report generated: " + new Date().toLocaleString();
 
-      let savedIds = Object.keys(appState.reviews);
+      // Collect all saved review IDs into an array
+      let savedIds = [];
+      for (let id in appState.reviews) {
+        savedIds.push(id);
+      }
+
       let summaryBox = document.getElementById("summaryBox");
       let listDiv = document.getElementById("reviewsList");
 
-      // Jika tiada saved review
+      // If there are no saved reviews yet, show a helpful message
       if (savedIds.length === 0) {
         summaryBox.innerHTML = `
           <strong>Reviewed Scenarios:</strong> 0 | <strong>Total Matching Choices:</strong> 0 of 0
@@ -102,7 +107,7 @@
         return;
       }
 
-      // Kira semula markah dari saved snapshots (tidak percaya angka simpanan)
+      // Recalculate scores from saved choices so the numbers are always accurate
       let totalMatches = 0;
       let cardsHtml = "";
 

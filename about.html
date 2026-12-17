@@ -14,7 +14,7 @@
   <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">🛡️ Privacy Explorer</a>
+        <a class="navbar-brand fw-bold" href="index.html">Privacy Explorer</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -35,7 +35,7 @@
   <main id="mainContent" class="container my-4">
     <h1 class="h2 mb-4">About & Help</h1>
 
-    <!-- Ahli Kumpulan -->
+    <!-- Team members table -->
     <section class="card p-4 mb-4">
       <h2 class="h4 mb-3">Team Members (ITT588 — Group 7)</h2>
       <div class="table-responsive">
@@ -49,23 +49,23 @@
           </thead>
           <tbody>
             <tr>
-              <td>Dina</td>
-              <td>[Insert Student ID]</td>
+              <td>NUR IRDINA SYAFIQAH BINTI MOHD FAISAL</td>
+              <td>[2026118813]</td>
               <td>Home page, About & Help page, Reset Demo, accessibility checks</td>
             </tr>
             <tr>
-              <td>Bibo</td>
-              <td>[Insert Student ID]</td>
+              <td>MUHAMMAD HABIBUR RAHMAN BIN MIZANUR RAHMAN</td>
+              <td>[2026115567]</td>
               <td>JSON scenario catalogue (12 apps), Scenario Directory (search, filters, sorting)</td>
             </tr>
             <tr>
-              <td>Ariff</td>
-              <td>[Insert Student ID]</td>
+              <td>ARIFF IMRAN BIN HAZREE</td>
+              <td>[2026127499]</td>
               <td>Scenario Details page, README, acceptance testing & documentation</td>
             </tr>
             <tr>
-              <td>Aisha</td>
-              <td>[Insert Student ID]</td>
+              <td>NORAISHA SOLEHA BINTI SHAFIRUDIN</td>
+              <td>[2026130523]</td>
               <td>Permission Workbench, My Reviews, Print CSS & review state logic</td>
             </tr>
           </tbody>
@@ -76,20 +76,30 @@
       </p>
     </section>
 
-    <!-- Panduan & Peraturan Kiraan -->
+    <!-- Help guide and rules -->
     <section class="card p-4 mb-4">
-      <h2 class="h4 mb-3">How This Simulator Works (Help)</h2>
-      <ul>
-        <li><strong>Scenario Recommendations:</strong> Authored classroom learning rules based on whether a permission is needed for the app's stated task. They are not findings about real apps.</li>
-        <li><strong>Required Permissions:</strong> Each app has features that depend on specific permissions (plus at least one feature needing none). Denying a required permission marks that feature <em>Unavailable</em>.</li>
-        <li><strong>Exposure Indicator (0 to 10):</strong> Adds weights only for permissions set to <em>Allow</em>: Location (3), Camera (3), Microphone (3), Notifications (1). Deny adds 0. Lower exposure may disable features and does not measure real security.</li>
-        <li><strong>Draft vs Saved Review:</strong> Selecting Allow/Deny updates your working draft automatically. You must click <em>Check Choices</em> with all 4 permissions set before saving. Editing a checked draft disables Save until checked again, without altering your previously saved review.</li>
-        <li><strong>Replacing & Deleting Reviews:</strong> Replacing an existing saved review or deleting one always asks for confirmation. Deleting a saved review keeps your working draft intact.</li>
-        <li><strong>Simulation Limits:</strong> All data is stored locally in this browser's <code>localStorage</code> only. No accounts, no backend, and no real device permissions are requested.</li>
-      </ul>
+      <h2 class="h4 mb-3">How this simulator works</h2>
+      <p>
+        The recommendations in this app are just classroom rules we wrote for learning. They depend on whether an app actually needs a permission to do its main job, so don't treat them as reviews of real apps.
+      </p>
+      <p>
+        Every app scenario has features that rely on certain permissions, plus at least one feature that works without any. If you pick Deny for a permission a feature needs, that feature turns Unavailable.
+      </p>
+      <p>
+        For the exposure score (0 to 10), points only get added when you choose Allow: Location, Camera, and Microphone are 3 points each, while Notifications is 1 point. Deny gives 0. Keep in mind that a lower score doesn't mean better real-world security, and turning permissions off can stop some features from working.
+      </p>
+      <p>
+        When you pick Allow or Deny, your choices save automatically as a draft. To save a proper review, pick all four permissions and click Check Choices. If you tweak any choice after that, the Save button locks again until you re-check. Your old saved review stays as it is until you confirm you want to replace it.
+      </p>
+      <p>
+        The app will always ask first before replacing or deleting a saved review. If you delete a saved review, your working draft is still there.
+      </p>
+      <p class="mb-0">
+        Everything here stays in your browser's <code>localStorage</code>. There is no login, no server, and we never ask for your real phone or computer permissions.
+      </p>
     </section>
 
-    <!-- Reset Demo -->
+    <!-- Reset Demo button -->
     <section class="card p-4 border-danger">
       <h2 class="h5 text-danger">Reset Demo</h2>
       <p class="small">This clears only this application's saved reviews, drafts, and theme preference, restoring all scenarios to Unset and Light theme.</p>
@@ -120,7 +130,7 @@
         let state = loadState(catalogue);
         initTheme(state);
       } catch (err) {
-        // Fallback jika JSON gagal dimuat
+        // Do nothing here if the JSON file fails to load
       }
     }
     startAbout();

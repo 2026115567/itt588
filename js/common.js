@@ -1,7 +1,7 @@
-// Kunci simpanan dalam localStorage
+// Key name used to save app data in localStorage
 const STORAGE_KEY = "itt588.privacy.v1";
 
-// 1. Baca data 12 scenario daripada fail JSON
+// 1. Load the 12 scenarios from the JSON file
 async function loadCatalogue() {
   let response = await fetch("data/scenarios.json");
   if (!response.ok) {
@@ -10,7 +10,7 @@ async function loadCatalogue() {
   return await response.json();
 }
 
-// 2. Baca state (tema, drafts, reviews) daripada localStorage dengan selamat
+// 2. Safely read saved theme, drafts, and reviews from localStorage
 function loadState(catalogue) {
   let defaultState = { theme: "light", drafts: {}, reviews: {} };
   let validIds = [];
@@ -35,7 +35,7 @@ function loadState(catalogue) {
       reviews: {}
     };
 
-    // Semak drafts: terima ID sah dan nilai Allow/Deny/null sahaja
+    // Check drafts: only keep valid scenario IDs and Allow/Deny/null values
     if (saved.drafts) {
       for (let id in saved.drafts) {
         if (validIds.includes(id) && saved.drafts[id] && saved.drafts[id].choices) {
@@ -49,15 +49,21 @@ function loadState(catalogue) {
               cleanChoices[p] = null;
             }
           }
+
+          let isChecked = false;
+          if (saved.drafts[id].checked) {
+            isChecked = true;
+          }
+
           clean.drafts[id] = {
             choices: cleanChoices,
-            checked: Boolean(saved.drafts[id].checked)
+            checked: isChecked
           };
         }
       }
     }
 
-    // Semak saved reviews: terima ID sah dan wajib lengkap 4 pilihan Allow/Deny
+    // Check saved reviews: only keep valid IDs with all 4 choices set to Allow or Deny
     if (saved.reviews) {
       for (let id in saved.reviews) {
         if (validIds.includes(id) && saved.reviews[id] && saved.reviews[id].choices) {
@@ -85,13 +91,13 @@ function loadState(catalogue) {
 
     return clean;
   } catch (err) {
-    // Kalau localStorage rosak atau disekat, guna state kosong supaya app tak crash
+    // If localStorage is broken or blocked, start fresh so the app does not crash
     alert("Notice: Saved browser data was invalid or blocked. Starting fresh for this session.");
     return defaultState;
   }
 }
 
-// 3. Simpan state ke localStorage
+// 3. Save the current state to localStorage
 function saveState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -100,14 +106,14 @@ function saveState(state) {
   }
 }
 
-// 4. Reset Demo (padam data app ni sahaja)
+// 4. Reset Demo (deletes only this app's data from localStorage)
 function resetDemo() {
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch (err) {}
 }
 
-// 5. Fungsi tukar tema Light / High-Contrast
+// 5. Switch between Light and High-Contrast themes
 function initTheme(state) {
   if (state.theme === "high-contrast") {
     document.body.classList.add("high-contrast");
@@ -118,9 +124,9 @@ function initTheme(state) {
   let btn = document.getElementById("themeBtn");
   if (btn) {
     if (state.theme === "high-contrast") {
-      btn.textContent = "Theme: High Contrast";
+      btn.innerHTML = "Theme: High Contrast";
     } else {
-      btn.textContent = "Theme: Light";
+      btn.innerHTML = "Theme: Light";
     }
 
     btn.onclick = function () {
@@ -135,14 +141,14 @@ function initTheme(state) {
   }
 }
 
-// 6. Kira Agreement (0-4), Exposure (0-10), dan Feature Availability
+// 6. Calculate Agreement (0-4), Exposure (0-10), and feature availability
 function evaluateChoices(scenario, choices) {
   let weights = { location: 3, camera: 3, microphone: 3, notifications: 1 };
   let agreement = 0;
   let exposure = 0;
   let missing = [];
 
-  // Semak setiap 4 permission
+  // Loop through all 4 permissions
   for (let i = 0; i < scenario.requests.length; i++) {
     let req = scenario.requests[i];
     let userPick = choices[req.permissionId];
@@ -158,7 +164,7 @@ function evaluateChoices(scenario, choices) {
     }
   }
 
-  // Semak setiap feature (Unavailable jika mana-mana permission wajib di-Deny)
+  // Check each feature (it becomes Unavailable if any required permission is denied)
   let featureStatus = [];
   for (let j = 0; j < scenario.features.length; j++) {
     let feat = scenario.features[j];
