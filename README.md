@@ -5,7 +5,7 @@ A simple, responsive web app built with HTML, CSS, JavaScript, and Bootstrap for
 > **Simulation Notice:** All 12 apps in this project are fictional classroom scenarios. Your choices are simulated only. This app never asks for real device permissions, and all progress is saved locally in your browser.
 
 * **Live Web App:** https://2026115567.github.io/itt588/
-* **Canva Presentation:** `https://canva.link/mp01gcbi4mc9p28`
+* **Canva Presentation:** https://canva.link/mp01gcbi4mc9p28
 
 ---
 
