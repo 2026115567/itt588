@@ -35,7 +35,8 @@ A simple, responsive web app built with HTML, CSS, JavaScript, and Bootstrap for
 Because this app loads data from `data/scenarios.json` using JavaScript `fetch()`, open it with a local server instead of double-clicking the HTML file.
 
 * **Option 1 (VS Code Live Server):**
-  Open the project folder in VS Code, right-click `index.html`, and select **Open with Live Server**.
+  * **Option 1 (VS Code Live Server):**
+  Install the **Live Server** extension in VS Code, open the project folder, then click the **Go Live** button at the bottom right.
 * **Option 2 (Python local server):**
   Run this command inside the project folder:
   ```bash
